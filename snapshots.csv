@@ -3267,3 +3267,4 @@ observed_at,points,by_status,new_events,restamped,changed_same_time,feed_newest,
 2026-11-30T17:50:42+00:00,2104,"{""available"": 1109, ""charging"": 829, ""maintenance"": 58, ""planned"": 83, ""unknown"": 25}",137,19,0,2026-11-30T17:50:30+00:00,0
 2026-11-30T18:01:09+00:00,2104,"{""available"": 1109, ""charging"": 829, ""maintenance"": 58, ""planned"": 83, ""unknown"": 25}",131,11,0,2026-11-30T18:01:05+00:00,0
 2026-11-30T18:10:41+00:00,2104,"{""available"": 1103, ""charging"": 838, ""maintenance"": 58, ""planned"": 83, ""unknown"": 22}",118,13,0,2026-11-30T18:10:37+00:00,0
+2026-11-30T18:20:49+00:00,2104,"{""available"": 1079, ""charging"": 861, ""maintenance"": 59, ""planned"": 83, ""unknown"": 22}",131,14,0,2026-11-30T18:20:40+00:00,0
