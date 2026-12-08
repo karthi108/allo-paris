@@ -4365,3 +4365,4 @@ observed_at,points,by_status,new_events,restamped,changed_same_time,feed_newest,
 2026-12-08T06:20:38+00:00,2104,"{""available"": 1045, ""charging"": 894, ""maintenance"": 41, ""planned"": 83, ""unknown"": 41}",68,7,0,2026-12-08T06:20:26+00:00,0
 2026-12-08T06:30:49+00:00,2104,"{""available"": 1044, ""charging"": 897, ""maintenance"": 39, ""planned"": 83, ""unknown"": 41}",76,7,0,2026-12-08T06:30:35+00:00,0
 2026-12-08T06:40:40+00:00,2104,"{""available"": 1068, ""charging"": 873, ""maintenance"": 38, ""planned"": 83, ""unknown"": 42}",85,4,0,2026-12-08T06:40:26+00:00,0
+2026-12-08T06:50:38+00:00,2104,"{""available"": 1105, ""charging"": 836, ""maintenance"": 38, ""planned"": 83, ""unknown"": 42}",128,14,0,2026-12-08T06:50:23+00:00,0
