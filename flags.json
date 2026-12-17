@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T10:17:47+00:00",
+ "generated_at": "2026-12-17T10:20:43+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 932.2,
@@ -163,9 +163,9 @@
    "point_id": "FR*V75*E9012*01*3",
    "station": "3 Avenue du General Dodds 75012 Paris",
    "since": "2026-12-08T16:10:41+00:00",
-   "covered_hours": 210.1,
+   "covered_hours": 210.2,
    "lower_bound": false,
-   "detail": "maintenance since Tue 08 Dec 16:10 UTC, 210.1 h observed"
+   "detail": "maintenance since Tue 08 Dec 16:10 UTC, 210.2 h observed"
   },
   {
    "rule": "R4",
@@ -181,9 +181,9 @@
    "point_id": "FR*V75*E9019*05*1",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 578.1,
+   "covered_hours": 578.2,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.1 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.2 h observed"
   },
   {
    "rule": "R4",
@@ -199,9 +199,9 @@
    "point_id": "FR*V75*E9019*05*2",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 578.1,
+   "covered_hours": 578.2,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.1 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.2 h observed"
   },
   {
    "rule": "R4",
@@ -217,9 +217,9 @@
    "point_id": "FR*V75*E9019*05*3",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 578.1,
+   "covered_hours": 578.2,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.1 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 578.2 h observed"
   },
   {
    "rule": "R4",
@@ -622,9 +622,9 @@
    "point_id": "FR*V75*EPX16*21*3",
    "station": "55 Rue d'Auteuil 75016 Paris",
    "since": "2026-12-10T17:10:43+00:00",
-   "covered_hours": 161.1,
+   "covered_hours": 161.2,
    "lower_bound": false,
-   "detail": "maintenance since Thu 10 Dec 17:10 UTC, 161.1 h observed"
+   "detail": "maintenance since Thu 10 Dec 17:10 UTC, 161.2 h observed"
   },
   {
    "rule": "R2",
@@ -685,9 +685,9 @@
    "point_id": "FR*V75*EPX18*07*5",
    "station": "1 Rue Jean-François Lépine 75018 Paris",
    "since": "2026-11-23T04:40:36+00:00",
-   "covered_hours": 581.6,
+   "covered_hours": 581.7,
    "lower_bound": false,
-   "detail": "maintenance since Mon 23 Nov 04:40 UTC, 581.6 h observed"
+   "detail": "maintenance since Mon 23 Nov 04:40 UTC, 581.7 h observed"
   },
   {
    "rule": "R4",
