@@ -1,0 +1,2 @@
+# Used by the LiveKit Cloud Dockerfile; same version as the local tests (2026-12-20)
+livekit-agents==1.8.13
