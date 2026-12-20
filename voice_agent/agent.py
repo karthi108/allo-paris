@@ -20,7 +20,7 @@ import os
 import time
 
 from allo_client import GOODBYE, GREETING, answer_text
-from livekit import agents
+from livekit import agents, rtc
 from livekit.agents import (
     Agent,
     AgentServer,
@@ -36,6 +36,19 @@ MAX_SECONDS = int(os.environ.get("ALLO_VOICE_MAX_SECONDS", "180"))
 VOICES = {"fr": "4iKxBtHBRzr1YOph", "en": "Tlp11Ya34Q22gf67"}  # Gradium Lilou, Nora
 # Never called (every turn ends with StopResponse); AgentSession examples always pass one
 UNUSED_LLM = os.environ.get("ALLO_VOICE_LLM", "google/gemma-4-31b-it")
+DEBUG_MIC = os.environ.get("ALLO_VOICE_DEBUG_MIC", "false").lower() == "true"
+
+
+async def mic_level(track: rtc.Track) -> None:
+    """Debug only: log the caller's peak mic level once a second (numbers, no audio kept)."""
+    peak, frames = 0, 0
+    async for ev in rtc.AudioStream(track):
+        data = ev.frame.data
+        peak = max(peak, max(data), -min(data))
+        frames += 1
+        if frames >= 100:  # 100 frames of 10 ms
+            log.info("mic_peak %d of 32767", peak)
+            peak, frames = 0, 0
 
 
 class AlloParis(Agent):
@@ -74,6 +87,24 @@ async def entrypoint(ctx: JobContext) -> None:
         tts=inference.TTS(model="gradium/default", voice=VOICES[lang], language=lang),
         turn_handling=TurnHandlingOptions(turn_detection=inference.TurnDetector()),
     )
+    # Debug trail for test calls: states and transcripts (text only, no audio)
+    session.on("user_state_changed", lambda e: log.info("user_state %s", e.new_state))
+    session.on("agent_state_changed", lambda e: log.info("agent_state %s", e.new_state))
+    session.on(
+        "user_input_transcribed",
+        lambda e: log.info("heard final=%s text=%s", e.is_final, e.transcript),
+    )
+    session.on("error", lambda e: log.warning("session_error %s", e.error))
+    if DEBUG_MIC:
+        for pub in participant.track_publications.values():
+            if pub.track and pub.kind == rtc.TrackKind.KIND_AUDIO:
+                asyncio.create_task(mic_level(pub.track))
+
+        def on_track(track: rtc.Track, *_: object) -> None:
+            if track.kind == rtc.TrackKind.KIND_AUDIO:
+                asyncio.create_task(mic_level(track))
+
+        ctx.room.on("track_subscribed", on_track)
     agent = AlloParis(ctx.room.name, lang)
     await session.start(room=ctx.room, agent=agent)
     session.say(GREETING[lang])

@@ -19,6 +19,11 @@ uv run agent.py dev
 `ALLO_API_URL` (default https://allo-paris.onrender.com) chooses which Allô Paris answers; set it to
 `http://127.0.0.1:8000` to test against a local server started with `.\dev.ps1`.
 
+The agent logs user and agent states, what it heard (text only) and session errors.
+`ALLO_VOICE_DEBUG_MIC=true` also logs the caller's peak mic level once a second (0 to 32767, no
+audio kept). First test calls (2026-12-20) peaked at about 400, near silence: the PC mic was not
+picking up speech, so nothing was transcribed. Normal speech peaks in the thousands.
+
 ## Deploy to LiveKit Cloud
 ```powershell
 cd voice_agent
