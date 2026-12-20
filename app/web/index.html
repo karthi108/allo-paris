@@ -57,6 +57,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .seg { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 3px; }
 .seg button { border: 0; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .seg button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.call[hidden] { display: none; } /* .call sets display, which would override hidden */
+.voice-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.voice-row[hidden] { display: none; }
+.talk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+  padding: 8px 14px; font-size: 13.5px; font-weight: 700; transition: background .15s, color .15s; }
+.talk svg { color: var(--brand); }
+.talk:hover { border-color: var(--brand); }
+.talk.on { background: var(--bad); border-color: transparent; color: #fff; }
+.talk.on svg { color: #fff; }
+.call:active, .talk:active { transform: scale(.97); }
+.call:focus-visible, .talk:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.voice-card { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--card); color: var(--ink); font-size: 13px; }
+.voice-card[hidden] { display: none; }
+.voice-card .vtext { flex: 1; min-width: 0; }
+.voice-card .vtime { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.vbars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; width: 21px; }
+.vbars i { width: 3px; height: 6px; border-radius: 2px; background: var(--faint); transform-origin: bottom; }
+.voice-card[data-state=listening] .vbars i { background: var(--live); }
+.voice-card[data-state=user] .vbars i { background: var(--live); height: 14px; }
+.voice-card[data-state=agent] .vbars i { background: var(--brand); height: 14px; }
+.voice-card[data-state=error] { border-color: var(--bad); }
+.voice-card[data-state=error] .vbars i { background: var(--bad); }
+@media (prefers-reduced-motion: no-preference) {
+  .voice-card[data-state=user] .vbars i, .voice-card[data-state=agent] .vbars i { animation: vbar .9s ease-in-out infinite; }
+  .vbars i:nth-child(2) { animation-delay: .15s !important; } .vbars i:nth-child(3) { animation-delay: .3s !important; }
+  .vbars i:nth-child(4) { animation-delay: .45s !important; }
+  .voice-card[data-state=connecting] .vbars i { animation: vfade 1.2s ease-in-out infinite; }
+}
+@keyframes vbar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes vfade { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .call { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--brand); color: var(--brand-ink);
   border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; text-decoration: none; }
 .search { position: relative; margin-top: 12px; }
@@ -250,6 +282,17 @@ body.overlay-mode path.leaflet-interactive { opacity: .35; }
       </div>
       <ul class="suggest" id="suggest" role="listbox"></ul>
     </form>
+    <div class="voice-row" id="voiceRow" hidden>
+      <button class="talk" id="talk" type="button" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span id="talkLabel">Parler à Allô Paris</span>
+      </button>
+      <div class="voice-card" id="voiceCard" role="status" aria-live="polite" hidden>
+        <span class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="vtext" id="voiceText"></span>
+        <span class="vtime" id="voiceTime"></span>
+      </div>
+    </div>
     <p class="lognote" id="logNote" hidden></p>
   </div>
 

@@ -71,6 +71,13 @@ class Settings:
     navitia_url: str
     route_daily_budget: int
     ev_flags_url: str
+    # Web voice (D-029): LiveKit Cloud room + Allô Paris voice agent
+    livekit_url: str = ""
+    livekit_api_key: str = ""
+    livekit_api_secret: str = ""
+    voice_live: bool = False
+    voice_daily_sessions: int = 15
+    voice_max_seconds: int = 180
 
 
 @lru_cache
@@ -119,4 +126,12 @@ def get_settings() -> Settings:
         route_daily_budget=_int("ALLO_ROUTE_DAILY_BUDGET", 300),
         ev_flags_url=os.environ.get("ALLO_EV_FLAGS_URL", "").strip()
         or "https://raw.githubusercontent.com/karthi108/allo-paris/ev-data/flags.json",
+        livekit_url=os.environ.get("LIVEKIT_URL", "").strip(),
+        livekit_api_key=os.environ.get("LIVEKIT_API_KEY", ""),
+        livekit_api_secret=os.environ.get("LIVEKIT_API_SECRET", ""),
+        # The Talk button shows only when this is true and LiveKit is configured
+        voice_live=_env("ALLO_VOICE_LIVE", "false").lower() == "true",
+        # Protects the LiveKit free plan (speech credits): sessions per day, seconds each
+        voice_daily_sessions=_int("ALLO_VOICE_DAILY_SESSIONS", 15),
+        voice_max_seconds=_int("ALLO_VOICE_MAX_SECONDS", 180),
     )

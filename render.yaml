@@ -40,3 +40,14 @@ services:
         value: "true"
       - key: ALLO_PHONE_LIVE
         value: "false" # true only after a real test call works
+      # Web voice (D-029): Talk button, LiveKit Cloud. Keys pasted in the dashboard.
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ALLO_VOICE_LIVE
+        value: "false" # true only after a real voice test works
+      - key: ALLO_VOICE_DAILY_SESSIONS
+        value: "15"

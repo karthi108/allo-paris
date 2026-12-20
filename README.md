@@ -143,6 +143,9 @@ Optional AI agent: set `ALLO_LLM_PROVIDER` (`openai`, `anthropic` or `mistral`),
 ## Deploy (free)
 Live at https://allo-paris.onrender.com. `render.yaml` is a Render Blueprint: Render dashboard → **New → Blueprint** → this repo → paste `ALLO_PRIM_API_KEY`, `ALLO_LLM_PROVIDER` and `ALLO_LLM_API_KEY` when asked. Free instances sleep when idle (first request ~30-60 s).
 
+## Web voice (optional, LiveKit)
+A "Talk to Allô Paris" button opens a voice call in the browser. LiveKit Cloud (free Build plan) carries the audio and runs speech recognition and synthesis; the agent in [voice_agent/](voice_agent/README.md) sends what you say to the same `/api/ask`, so voice answers get the same rules, AI agent and checks as typed ones. Hidden until `ALLO_VOICE_LIVE=true`; limited to 15 calls a day and 3 minutes each. **Not yet tested on a real call, latency not measured.** See [D-029](docs/decisions.md).
+
 ## Phone line (optional, Twilio)
 Webhooks `/voice` and `/voice/gather` (signature-checked). Set `ALLO_TWILIO_AUTH_TOKEN` and `ALLO_PUBLIC_BASE_URL`, point the Twilio number's "A call comes in" webhook to `https://<host>/voice`. **Not yet tested on a real call.** The test kit is ready: 12 scripted call tasks written before any call, and a report with task completion (owner's verdict), speech-recognition word error rate, turns and latency ([docs/phone-test.md](docs/phone-test.md)).
 

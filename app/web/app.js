@@ -31,6 +31,10 @@ const I18N = {
     logMore: "En savoir plus", proto: "Prototype : les réponses peuvent être fausses, vérifiez auprès des sources officielles.",
     feedErr: (e) => `Problème de données : ${e}`, feedUnknown: "Données IDFM prêtes",
     tooMany: "Trop de requêtes, réessayez dans une minute.", error: "Erreur réseau.",
+    talk: "Parler à Allô Paris", talkEnd: "Raccrocher", voiceConnecting: "Connexion…",
+    voiceListening: "Je vous écoute…", voiceUser: "Je vous entends…", voiceAgent: "Allô Paris répond…", voiceEnded: "Appel terminé.",
+    voiceErr: "Appel vocal impossible pour le moment.", voiceLimit: "Limite d'appels vocaux atteinte pour aujourd'hui.",
+    voiceMic: "Autorisez le micro pour parler.",
     slow1: "Je vérifie dans les données officielles…", slow2: "Encore quelques secondes : le serveur gratuit se réveille peut-être après une pause.",
     ask: (q) => `Demander : « ${q} »`,
     pathRules: "⚡ Règles", pathAi: "✦ IA vérifiée", pathAiFb: "✦ IA → modèle sûr", pathRulesFb: "⚡ Règles (IA indisponible)", tools: "outils",
@@ -75,6 +79,10 @@ const I18N = {
     logMore: "Learn more", proto: "Prototype: answers may be wrong; check official sources.",
     feedErr: (e) => `Data problem: ${e}`, feedUnknown: "IDFM data ready",
     tooMany: "Too many requests, try again in a minute.", error: "Network error.",
+    talk: "Talk to Allô Paris", talkEnd: "Hang up", voiceConnecting: "Connecting…",
+    voiceListening: "Listening…", voiceUser: "I can hear you…", voiceAgent: "Allô Paris is answering…", voiceEnded: "Call ended.",
+    voiceErr: "Voice call unavailable right now.", voiceLimit: "Voice call limit reached for today.",
+    voiceMic: "Allow the microphone to talk.",
     slow1: "Checking the official data…", slow2: "A few more seconds: the free server may be waking up after a pause.",
     ask: (q) => `Ask: “${q}”`,
     pathRules: "⚡ Rules", pathAi: "✦ AI, verified", pathAiFb: "✦ AI → safe template", pathRulesFb: "⚡ Rules (AI unavailable)", tools: "tools",
@@ -672,6 +680,7 @@ function setLang(lang) {
   const t = tr();
   document.documentElement.lang = lang;
   $("q").placeholder = t.search; $("callLabel").textContent = t.call;
+  if (typeof renderTalk === "function") renderTalk();
   renderLogNote();
   $("langFr").setAttribute("aria-pressed", String(lang === "fr"));
   $("langEn").setAttribute("aria-pressed", String(lang === "en"));
@@ -681,6 +690,82 @@ function setLang(lang) {
   renderFilters();
   if (state.selected) { renderStation(); loadBoard(); loadTraffic(); loadVelib(); loadChargers(); } else renderHome();
 }
+// ---------- web voice (D-029): LiveKit room, the Allô Paris voice agent answers ----------
+// livekit-client is loaded only when someone presses Talk (pinned version, integrity checked)
+const LK_SRC = "https://cdnjs.cloudflare.com/ajax/libs/livekit-client/2.26.2/livekit-client.umd.min.js";
+const LK_SRI = "sha512-f5FnYAY6Id4rap2d9cn5kSIo8eHaOAEh6P3TXubq1U4yHYhYjMFgtD6VJkZhQXdMSfV9uH7kWUWSsXJHfcjDug==";
+const voice = { room: null, timer: null, until: 0, audio: [], speaking: "" };
+function loadLivekit() {
+  if (window.LivekitClient) return Promise.resolve(window.LivekitClient);
+  return new Promise((ok, fail) => {
+    const sc = el("script", { src: LK_SRC, integrity: LK_SRI, crossOrigin: "anonymous", referrerPolicy: "no-referrer" });
+    sc.onload = () => (window.LivekitClient ? ok(window.LivekitClient) : fail(new Error("no client")));
+    sc.onerror = () => fail(new Error("load failed"));
+    document.head.append(sc);
+  });
+}
+// One card shows every state: connecting, listening, you speaking, answer playing, ended, error
+function voiceStatus(text, kind = "ended", time = "") {
+  const c = $("voiceCard");
+  c.hidden = !text; c.dataset.state = kind;
+  $("voiceText").textContent = text || ""; $("voiceTime").textContent = time;
+}
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+function renderTalk() {
+  const on = Boolean(voice.room);
+  $("talk").classList.toggle("on", on);
+  $("talk").setAttribute("aria-pressed", String(on));
+  $("talkLabel").textContent = on ? tr().talkEnd : tr().talk;
+}
+async function endVoice(msg) {
+  clearInterval(voice.timer); voice.timer = null;
+  const room = voice.room; voice.room = null;
+  if (room) { try { await room.disconnect(); } catch { /* already closed */ } }
+  voice.audio.forEach((a) => a.remove()); voice.audio = [];
+  renderTalk();
+  voiceStatus(msg === undefined ? tr().voiceEnded : msg, msg === undefined ? "ended" : "error");
+  if (msg === undefined) setTimeout(() => { if (!voice.room) voiceStatus(""); }, 4000);
+}
+async function startVoice() {
+  voiceStatus(tr().voiceConnecting, "connecting");
+  let tok;
+  try {
+    const r = await fetch("/api/voice/token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: state.lang }) });
+    if (r.status === 429) { voiceStatus(tr().voiceLimit, "error"); return; }
+    if (!r.ok) throw new Error(String(r.status));
+    tok = await r.json();
+  } catch { voiceStatus(tr().voiceErr, "error"); return; }
+  try {
+    const LK = await loadLivekit();
+    const room = new LK.Room({ adaptiveStream: true, dynacast: true });
+    room.on(LK.RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind === "audio") { const a = track.attach(); a.hidden = true; document.body.append(a); voice.audio.push(a); }
+    });
+    room.on(LK.RoomEvent.Disconnected, () => { if (voice.room === room) endVoice(); });
+    // Who is talking right now drives the card: you, the agent, or nobody (listening)
+    room.on(LK.RoomEvent.ActiveSpeakersChanged, (speakers) => {
+      const me = room.localParticipant;
+      voice.speaking = speakers.some((p) => p === me) ? "user" : speakers.length ? "agent" : "listening";
+    });
+    voice.room = room; renderTalk();
+    await room.connect(tok.url, tok.token);
+    try { await room.localParticipant.setMicrophoneEnabled(true); }
+    catch { await endVoice(tr().voiceMic); return; }
+    voice.until = Date.now() + (tok.max_seconds || 180) * 1000;
+    voice.speaking = "listening";
+    const tick = () => {
+      const left = Math.max(0, Math.round((voice.until - Date.now()) / 1000));
+      if (!voice.room) return;
+      const k = voice.speaking || "listening";
+      const text = k === "user" ? tr().voiceUser : k === "agent" ? tr().voiceAgent : tr().voiceListening;
+      voiceStatus(text, k, mmss(left));
+      if (left <= 0) endVoice();
+    };
+    tick(); voice.timer = setInterval(tick, 250);
+  } catch { await endVoice(tr().voiceErr); }
+}
+$("talk").onclick = () => (voice.room ? endVoice() : startVoice());
+
 $("langFr").onclick = () => setLang("fr");
 $("langEn").onclick = () => setLang("en");
 $("handle").onclick = () => $("card").classList.toggle("collapsed");
@@ -710,6 +795,7 @@ async function refreshStatus() {
     else { dot.className = "dot ok"; $("feedText").textContent = t.feedOk(p.calls_today, p.daily_budget); }
     if (s.phone) { $("call").hidden = false; $("call").href = "tel:" + s.phone.replace(/[^+\d]/g, ""); $("call").title = s.phone; }
     state.logging = Boolean(s.logging); renderLogNote();
+    $("voiceRow").hidden = !s.voice;
   } catch { /* best effort */ }
 }
 // Shown only when the server really logs questions (ALLO_LOG_QUESTIONS=true)

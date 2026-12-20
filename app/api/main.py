@@ -10,7 +10,7 @@ import threading
 import time
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, urlsplit
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
@@ -34,6 +34,7 @@ from app.rag.retriever import make_retriever
 from app.rag.verify import SupportChecker
 from app.voice import twiml
 from app.voice.calls import CallConfig, CallHandler
+from app.voice.livekit import VoiceGate, new_session
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
@@ -115,13 +116,28 @@ web = WebApi(
 limiter = RateLimiter(per_minute=settings.web_requests_per_minute)
 data_limiter = RateLimiter(per_minute=max(settings.web_requests_per_minute * 6, 60))
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
+
+
+def _livekit_origins(url: str) -> str:
+    """The LiveKit project host, for connect-src (the voice room's signalling)."""
+    host = urlsplit(url).hostname if url else None
+    return f" wss://{host} https://{host}" if host else ""
+
+
 CSP = (
     "default-src 'self'; "
     "script-src 'self' https://cdnjs.cloudflare.com; "
     "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
     "img-src 'self' data: https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com; "
-    "connect-src 'self'; frame-ancestors 'none'"
+    f"connect-src 'self'{_livekit_origins(settings.livekit_url)}; frame-ancestors 'none'"
 )
+VOICE_READY = bool(
+    settings.voice_live
+    and settings.livekit_url
+    and settings.livekit_api_key
+    and settings.livekit_api_secret
+)
+voice_gate = VoiceGate(settings.voice_daily_sessions)
 
 app = FastAPI(title="Allô Paris", version="0.3.0", docs_url=None, redoc_url=None)
 log = logging.getLogger("allo.main")
@@ -346,6 +362,29 @@ async def api_ask(request: Request) -> dict[str, Any]:
     )
 
 
+@app.post("/api/voice/token")
+async def api_voice_token(request: Request) -> dict[str, Any]:
+    """Join a fresh LiveKit room where the Allô Paris voice agent answers (D-029)."""
+    _limit(request, limiter)
+    if not VOICE_READY:
+        raise HTTPException(status_code=404, detail="voice not enabled")
+    try:
+        body = await request.json()
+    except ValueError:
+        body = {}
+    if not voice_gate.take():
+        raise HTTPException(status_code=429, detail="voice limit reached for today")
+    s = new_session(
+        settings.livekit_api_key, settings.livekit_api_secret, str(body.get("lang", "fr"))
+    )
+    return {
+        "url": settings.livekit_url,
+        "token": s["token"],
+        "room": s["room"],
+        "max_seconds": settings.voice_max_seconds,
+    }
+
+
 @app.get("/api/status")
 def api_status() -> dict[str, Any]:
     return {
@@ -362,4 +401,6 @@ def api_status() -> dict[str, Any]:
         "phone": settings.public_phone
         if settings.phone_live and settings.twilio_auth_token and settings.public_base_url
         else "",
+        # The Talk button shows only when ALLO_VOICE_LIVE=true and LiveKit is configured
+        "voice": VOICE_READY,
     }

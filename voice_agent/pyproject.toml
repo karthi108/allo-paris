@@ -1,0 +1,9 @@
+[project]
+name = "allo-paris-voice"
+version = "0.1.0"
+description = "Allô Paris voice agent for LiveKit Cloud (D-029): speech in and out, answers from the Allô Paris API"
+requires-python = ">=3.11"
+dependencies = [
+    # 1.8.13 (2026-11-18) is the latest 1.8 release; the LiveKit docs use ~=1.8
+    "livekit-agents~=1.8.13",
+]
