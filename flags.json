@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T04:09:53+00:00",
+ "generated_at": "2026-12-22T04:10:53+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 1046.1,
@@ -37,9 +37,9 @@
    "point_id": "FR*V75*E9006*03*1",
    "station": "66 Rue de Rennes 75006 Paris",
    "since": "2026-11-20T23:00:56+00:00",
-   "covered_hours": 749.1,
+   "covered_hours": 749.2,
    "lower_bound": false,
-   "detail": "maintenance since Fri 20 Nov 23:00 UTC, 749.1 h observed"
+   "detail": "maintenance since Fri 20 Nov 23:00 UTC, 749.2 h observed"
   },
   {
    "rule": "R4",
@@ -145,9 +145,9 @@
    "point_id": "FR*V75*EPX04*07*3",
    "station": "36 Rue du Temple 75004 Paris",
    "since": "2026-12-03T12:01:06+00:00",
-   "covered_hours": 448.1,
+   "covered_hours": 448.2,
    "lower_bound": false,
-   "detail": "maintenance since Thu 03 Dec 12:01 UTC, 448.1 h observed"
+   "detail": "maintenance since Thu 03 Dec 12:01 UTC, 448.2 h observed"
   },
   {
    "rule": "R4",
@@ -334,9 +334,9 @@
    "point_id": "FR*V75*EPX10*12*4",
    "station": "91 Rue du Faubourg Saint-Denis 75010 Paris",
    "since": "2026-11-22T13:01:00+00:00",
-   "covered_hours": 711.1,
+   "covered_hours": 711.2,
    "lower_bound": false,
-   "detail": "maintenance since Sun 22 Nov 13:01 UTC, 711.1 h observed"
+   "detail": "maintenance since Sun 22 Nov 13:01 UTC, 711.2 h observed"
   },
   {
    "rule": "R4",
@@ -415,9 +415,9 @@
    "point_id": "FR*V75*EPX12*11*6",
    "station": "3 Rue Henard 75012 Paris",
    "since": "2026-12-20T19:01:10+00:00",
-   "covered_hours": 33.1,
+   "covered_hours": 33.2,
    "lower_bound": false,
-   "detail": "maintenance since Sun 20 Dec 19:01 UTC, 33.1 h observed"
+   "detail": "maintenance since Sun 20 Dec 19:01 UTC, 33.2 h observed"
   },
   {
    "rule": "R1",
@@ -613,9 +613,9 @@
    "point_id": "FR*V75*EPX16*26*3",
    "station": "33 Rue du Ranelagh 75016 Paris",
    "since": "2026-12-03T16:01:02+00:00",
-   "covered_hours": 444.1,
+   "covered_hours": 444.2,
    "lower_bound": false,
-   "detail": "available with no session for 444.1 h observed, while 5 other point(s) at this address were used"
+   "detail": "available with no session for 444.2 h observed, while 5 other point(s) at this address were used"
   },
   {
    "rule": "R4",
@@ -712,9 +712,9 @@
    "point_id": "FR*V75*EPX20*13*2",
    "station": "5 Rue Frédéric Loliée 75020 Paris",
    "since": "2026-12-18T14:31:05+00:00",
-   "covered_hours": 85.6,
+   "covered_hours": 85.7,
    "lower_bound": false,
-   "detail": "maintenance since Fri 18 Dec 14:31 UTC, 85.6 h observed"
+   "detail": "maintenance since Fri 18 Dec 14:31 UTC, 85.7 h observed"
   }
  ]
 }
