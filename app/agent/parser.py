@@ -250,7 +250,6 @@ class ParsedQuery:
     line: Line | None = None
     line_heard: str | None = None  # line mentioned but not found in reference data
     stops: list[StopMatch] = field(default_factory=list)
-    wants_english: bool = False
     landmark: str | None = None  # e.g. "la tour Eiffel" when the stop came from a landmark
 
     @property
@@ -309,9 +308,6 @@ def parse(utterance: str, index: StopIndex) -> ParsedQuery:
     text = normalize(utterance)
     if not text:
         return ParsedQuery("unknown")
-    wants_english = bool(re.fullmatch(r"(in )?english( please)?|anglais", text))
-    if wants_english:
-        return ParsedQuery("unknown", wants_english=True)
     if _INJECTION.search(text):
         return ParsedQuery("refused")
     if _DOCS.search(text) and not _AMOUNT.search(text):

@@ -15,6 +15,7 @@ from typing import Protocol
 
 from app.agent.agent import Agent, fallback_text
 from app.agent.intent_ml import IntentModel
+from app.agent.language import detect, requested
 from app.agent.llm import LLMUnavailable
 from app.agent.parser import MIN_STOP_SCORE, ParsedQuery, parse
 from app.core.metrics import Metrics
@@ -52,6 +53,8 @@ class CallState:
     log: list[dict[str, str]] = field(default_factory=list)
     history: list[dict[str, str]] = field(default_factory=list)  # AI conversation turns
     ai_followup: bool = False  # the AI just asked a question; route the answer to it
+    # Last question with the context it was asked in, to answer it again in another language
+    last: tuple[str, StopArea | None, Line | None, bool] | None = None
 
 
 T = {
@@ -428,7 +431,16 @@ class Dialog:
         rules cannot answer, or to continue a conversation the AI started."""
         t0 = time.perf_counter()
         reply: Reply | None = None
-        if self.agent is not None and state.ai_followup:
+        request = requested(utterance)
+        state.lang = (request.lang if request else detect(utterance)) or state.lang
+        if request and request.only:
+            if state.last is None or not request.again:
+                reply = Reply(t(state.lang, "switched"), "switch_language")
+            else:
+                utterance, state.pending_stop, state.pending_line, state.ai_followup = state.last
+        else:
+            state.last = (utterance, state.pending_stop, state.pending_line, state.ai_followup)
+        if reply is None and self.agent is not None and state.ai_followup:
             reply = self._try_agent(utterance, state)
         if reply is None:
             reply = self._handle_rules(utterance, state)
@@ -486,9 +498,6 @@ class Dialog:
 
     def _handle_rules(self, utterance: str, state: CallState) -> Reply:
         q = parse(utterance, self.index)
-        if q.wants_english:
-            state.lang = "en"
-            return Reply(t("en", "switched"), "switch_language")
         lang = state.lang
 
         # Follow-up to a clarifying question
