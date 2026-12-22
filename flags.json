@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T22:58:09+00:00",
+ "generated_at": "2026-12-22T23:01:18+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 1064.9,
@@ -19,9 +19,9 @@
    "point_id": "FR*V75*E9001*02*3",
    "station": "1 Rue de L'Amiral De Coligny 75001 Paris",
    "since": "2026-11-28T13:20:39+00:00",
-   "covered_hours": 585.6,
+   "covered_hours": 585.7,
    "lower_bound": false,
-   "detail": "available with no session for 585.6 h observed, while 2 other point(s) at this address were used"
+   "detail": "available with no session for 585.7 h observed, while 2 other point(s) at this address were used"
   },
   {
    "rule": "R4",
@@ -109,9 +109,9 @@
    "point_id": "FR*V75*EPX05*12*5",
    "station": "18 Rue Linnée 75005 Paris",
    "since": "2026-11-19T12:50:35+00:00",
-   "covered_hours": 802.1,
+   "covered_hours": 802.2,
    "lower_bound": false,
-   "detail": "maintenance since Thu 19 Nov 12:50 UTC, 802.1 h observed"
+   "detail": "maintenance since Thu 19 Nov 12:50 UTC, 802.2 h observed"
   },
   {
    "rule": "R4",
@@ -253,9 +253,9 @@
    "point_id": "FR*V75*EPX09*11*1",
    "station": "12 Rue Milton 75009 Paris",
    "since": "2026-11-13T09:50:33+00:00",
-   "covered_hours": 949.1,
+   "covered_hours": 949.2,
    "lower_bound": false,
-   "detail": "maintenance since Fri 13 Nov 09:50 UTC, 949.1 h observed"
+   "detail": "maintenance since Fri 13 Nov 09:50 UTC, 949.2 h observed"
   },
   {
    "rule": "R4",
@@ -370,9 +370,9 @@
    "point_id": "FR*V75*EPX13*07*2",
    "station": "16 Rue Bobillot 75013 Paris",
    "since": "2026-12-02T09:50:40+00:00",
-   "covered_hours": 493.1,
+   "covered_hours": 493.2,
    "lower_bound": false,
-   "detail": "maintenance since Wed 02 Dec 09:50 UTC, 493.1 h observed"
+   "detail": "maintenance since Wed 02 Dec 09:50 UTC, 493.2 h observed"
   },
   {
    "rule": "R4",
@@ -451,9 +451,9 @@
    "point_id": "FR*V75*EPX15*06*1",
    "station": "11 Rue Gerbert 75015 Paris",
    "since": "2026-12-09T13:20:43+00:00",
-   "covered_hours": 321.6,
+   "covered_hours": 321.7,
    "lower_bound": false,
-   "detail": "maintenance since Wed 09 Dec 13:20 UTC, 321.6 h observed"
+   "detail": "maintenance since Wed 09 Dec 13:20 UTC, 321.7 h observed"
   },
   {
    "rule": "R4",
@@ -469,18 +469,18 @@
    "point_id": "FR*V75*EPX15*18*1",
    "station": "10 Rue de la Fédération 75015 Paris",
    "since": "2026-12-17T17:20:48+00:00",
-   "covered_hours": 125.6,
+   "covered_hours": 125.7,
    "lower_bound": false,
-   "detail": "maintenance since Thu 17 Dec 17:20 UTC, 125.6 h observed"
+   "detail": "maintenance since Thu 17 Dec 17:20 UTC, 125.7 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*EPX15*24*6",
    "station": "139 Boulevard de Grenelle 75015 Paris",
    "since": "2026-11-22T13:50:35+00:00",
-   "covered_hours": 729.1,
+   "covered_hours": 729.2,
    "lower_bound": false,
-   "detail": "maintenance since Sun 22 Nov 13:50 UTC, 729.1 h observed"
+   "detail": "maintenance since Sun 22 Nov 13:50 UTC, 729.2 h observed"
   },
   {
    "rule": "R4",
@@ -622,9 +622,9 @@
    "point_id": "FR*V75*EPX18*65*1*1",
    "station": "162 rue Championnet 75018 Paris",
    "since": "2026-12-21T10:50:48+00:00",
-   "covered_hours": 36.1,
+   "covered_hours": 36.2,
    "lower_bound": false,
-   "detail": "maintenance since Mon 21 Dec 10:50 UTC, 36.1 h observed"
+   "detail": "maintenance since Mon 21 Dec 10:50 UTC, 36.2 h observed"
   },
   {
    "rule": "R1",
