@@ -41,3 +41,19 @@ def test_network_failure_becomes_a_spoken_apology(monkeypatch: pytest.MonkeyPatc
 def test_empty_answer_is_never_silence(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(allo_client, "ask", lambda *a, **k: {"answer": "", "lang": "fr"})
     assert allo_client.answer_text("?", "allo-x", "fr")[0] == allo_client.FALLBACK["fr"]
+
+
+@pytest.mark.parametrize(
+    ("said", "fixed"),
+    [
+        ("Prochain réhéra à Châtelet.", "Prochain RER A à Châtelet."),
+        ("Prochain réheura à Nation", "Prochain RER A à Nation"),
+        ("When is the next RERA at Chatelet?", "When is the next RER A at Chatelet?"),
+        ("Prochain reerb à Nation", "Prochain RER B à Nation"),
+        ("prochain RER à Nation", "prochain RER à Nation"),
+        ("le RER est en retard", "le RER est en retard"),
+        ("near the river, here and there", "near the river, here and there"),
+    ],
+)
+def test_misheard_rer_line(said: str, fixed: str) -> None:
+    assert allo_client.heard(said) == fixed

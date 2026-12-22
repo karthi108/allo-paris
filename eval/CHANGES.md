@@ -316,3 +316,7 @@ Set 6 is no longer blind after this run. Patterns for new dev questions: an ever
 - 2 new dev questions (cigarette on platforms → "no document"; Catacombs from Bastille → route): both correct on reading; the route answer has 4 sentences (judge fail, real: answers are read aloud).
 - Dev run, 59 questions: judge 56/59. Failures read: two 4-sentence route answers (Disneyland, Catacombs: content correct, too long for voice, real); La Défense English (judge limit, correct). Roissy-en-Brie now answered for Roissy-en-Brie (correct for the first time). Read 57/59.
 - Cost $0.00134 per question, hybrid p50 / p95 2840 / 5512 ms.
+
+## Language switch in a conversation (765899bb, 2026-12-22)
+- Found on the live site: "Sorry, can you say that in English?" after a French question got the out-of-scope text in French. Only "English", "in English please" and "anglais" were recognised.
+- Generic fix (app/agent/language.py, before the rules): explicit requests in both directions, repeating the last answer when asked; and a switch when a sentence has two function words of the other language and none of the current one. On the 554 labelled questions in eval/ it never contradicts the label. Unit tests in tests/test_language.py. Rules eval 61/61. Agent eval not re-run (it is single-turn and the answers' language is unchanged on every question). Judge unchanged.

@@ -37,5 +37,6 @@ Set `ALLO_VOICE_LIVE=true` on Render only after a real test call works. Limits:
 `ALLO_VOICE_DAILY_SESSIONS` (default 15 a day) and `ALLO_VOICE_MAX_SECONDS` (default 180).
 
 ## What is not measured yet
-Turn latency, interruptions and recognition of station names. The agent logs the time Allô Paris took
+Human callers: accents, noise, interruptions and recognition of station names. Synthetic calls are in
+[docs/voice-test-log.md](../docs/voice-test-log.md). The agent logs the time Allô Paris took
 for each turn (`turn backend_ms=...`) and a per-call summary.

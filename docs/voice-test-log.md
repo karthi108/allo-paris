@@ -45,7 +45,28 @@ fully_correct 1.0 with 0 invented numbers. Commit 87abcb6b.
 `livekit-agents 1.8.13`. The deployed agent answers through https://allo-paris.onrender.com.
 No call has been made to the deployed agent yet.
 
+## 2026-12-22 · first calls that work end to end (synthetic caller)
+
+Setup: the live site and the deployed cloud agent. The caller is a script that joins like the web
+page does and plays clean synthetic speech (Gradium voices) as the microphone. No human voice, no
+background noise, 2 calls of 3 questions: this shows the chain works, it is not a benchmark.
+
+| Said | Call 1 (agent `6gypLS8KedEP`) | Call 2 (agent `8J7ZET4ZYsd8`) |
+|---|---|---|
+| Prochain RER A à Châtelet ? | heard "réhéra": asked which line (wrong) | right line and station, real-time answer |
+| Sorry, can you say that in English? | same answer repeated in English | same answer repeated in English |
+| Find me an EV charger near Bastille | heard correctly, reply spoken | heard correctly, reply spoken |
+
+End of the caller's sentence → first sound of the reply: 2.0, 2.3, 3.1 s (call 1), 1.1, 3.3 s
+(call 2). The sixth turn is not counted: the caller spoke over the previous answer.
+
+Speech-to-text modes on the same 9 synthetic sentences (`deepgram/nova-3`):
+- French only: "RER A" heard as "reera"; a full English sentence comes out half translated.
+- Multilingual: both languages understood, but "RER A" → "réheura", "Un Vélib" → "Invélible".
+- Multilingual with keyterms (used now): "RER A" right on the clip but "réhéra" in call 1, so the
+  agent also rewrites that word to "RER A"; "Un Vélib" → "Invélib", understood by the parser.
+- "Gare du Nord" inside an English sentence is still misheard ("Gerdu Nord").
+
 ### Next
 
-A call with a working mic (or from a phone), then record: transcripts, `turn backend_ms` per turn,
-and whether each answer was right.
+Calls by real people with real microphones and noise, from a script frozen before the first one.

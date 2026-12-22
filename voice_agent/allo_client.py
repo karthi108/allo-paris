@@ -16,6 +16,9 @@ from typing import Any
 API_URL = os.environ.get("ALLO_API_URL", "https://allo-paris.onrender.com").rstrip("/")
 _CITATION = re.compile(r"\s*\((?:Source|Sources)\s*:?[^)]*\)", re.I)
 _URL = re.compile(r"https?://\S+")
+# "RER A" said aloud comes back from speech-to-text as one word: "RERA", "reera", "réheura",
+# "réhéra" (synthetic test calls, 2026-12-22). "RER à Nation" (accented à) is left alone.
+_RER = re.compile(r"\br[eé]+h?[eé]*u?r ?([a-e])\b", re.I)
 
 FALLBACK = {
     "fr": "Désolé, je n'ai pas pu obtenir de réponse. Réessayez dans un instant.",
@@ -37,6 +40,11 @@ def speakable(text: str) -> str:
     return re.sub(r"\s{2,}", " ", out).strip()
 
 
+def heard(text: str) -> str:
+    """The transcript with the RER line written the way the server expects it."""
+    return _RER.sub(lambda m: f"RER {m.group(1).upper()}", text)
+
+
 def ask(question: str, session: str, lang: str, timeout: float = 20.0) -> dict[str, Any]:
     """POST /api/ask, the same endpoint as the website: rules, AI agent and every check."""
     body = json.dumps({"q": question[:300], "session": session[:64], "lang": lang}).encode()
@@ -55,7 +63,7 @@ def answer_text(question: str, session: str, lang: str) -> tuple[str, str]:
     """(text to speak, language the server answered in). Never raises: a failed call
     becomes a short spoken apology, so the caller is never left in silence."""
     try:
-        data = ask(question, session, lang)
+        data = ask(heard(question), session, lang)
     except Exception:  # noqa: BLE001 (network, timeout, HTTP error: all spoken the same)
         return FALLBACK.get(lang, FALLBACK["fr"]), lang
     new_lang = str(data.get("lang") or lang)
