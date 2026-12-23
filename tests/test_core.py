@@ -6,7 +6,7 @@ import pytest
 
 from app.agent.dialog import CallState, Dialog
 from app.agent.parser import parse
-from app.data.prim import FeedError, parse_general_message, parse_stop_monitoring
+from app.data.prim import FeedError, parse_stop_monitoring
 from app.data.stops import StopIndex, normalize
 from tests.conftest import FakeSource, siri
 
@@ -112,27 +112,6 @@ def test_parse_stop_monitoring_bad_payload() -> None:
         parse_stop_monitoring({"error": "quota"}, None, datetime.now(UTC))
 
 
-def test_parse_general_message() -> None:
-    payload = {
-        "Siri": {
-            "ServiceDelivery": {
-                "GeneralMessageDelivery": [
-                    {
-                        "InfoMessage": [
-                            {
-                                "Content": {
-                                    "Message": [{"MessageText": {"value": "Trafic perturbé"}}]
-                                }
-                            }
-                        ]
-                    }
-                ]
-            }
-        }
-    }
-    assert parse_general_message(payload) == ["Trafic perturbé"]
-
-
 # ---------- dialog ----------
 
 
@@ -223,36 +202,6 @@ def test_french_articles(index: StopIndex, source: FakeSource) -> None:
     assert "pour le RER B" in d.handle("perturbations RER B", CallState()).text
     assert "pour la ligne 4" in d.handle("perturbations ligne 4", CallState()).text
     assert "La ligne 4 ne passe pas" in d.handle("ligne 4 à Nation", CallState()).text
-
-
-def test_duplicate_title_and_body_spoken_once() -> None:
-    title = "Travaux RER B, le week-end du 21 au 22 novembre inclus, le trafic sera interrompu (travaux)."
-    body = (
-        "Travaux RER B, le week-end du 21 au 22 novembre inclus, le trafic sera interrompu "
-        "entre Aulnay et Mitry, en raison de travaux.\nBus de remplacement."
-    )
-    payload = {
-        "Siri": {
-            "ServiceDelivery": {
-                "GeneralMessageDelivery": [
-                    {
-                        "InfoMessage": [
-                            {
-                                "Content": {
-                                    "Message": [
-                                        {"MessageText": {"value": title}},
-                                        {"MessageText": {"value": body}},
-                                    ]
-                                }
-                            }
-                        ]
-                    }
-                ]
-            }
-        }
-    }
-    msgs = parse_general_message(payload)
-    assert len(msgs) == 1 and "Bus de remplacement" in msgs[0] and "\n" not in msgs[0]
 
 
 # ---------- landmarks (found in live test 2026-11-07: "Effile tower") ----------

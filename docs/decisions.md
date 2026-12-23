@@ -66,7 +66,8 @@ Never delete an entry; mark it superseded and link the replacement.
 - **Decision:** Map quays to their zdaid via the `arrets` dataset, query `STIF:StopArea:SP:<zdaid>:`, filter results on LineRef (PRIM doc: multi-line stops must be filtered on LineRef). Group answers by destination so direction never needs a clarifying question.
 
 ## D-011 · Traffic messages via SIRI general-message
-- **Status:** proposed (unverified against live API)
+- **Status:** replaced on 2026-12-23
+- **Update 2026-12-23:** `general-message` returned 404 for every line on 2026-12-22 and 2026-12-23 (reason and start date not verified; no notice found). Now `marketplace/disruptions_bulk/disruptions/v2`, same key: one request for the whole network, cached 5 min (1,000 requests a day allowed, from the response headers). Only messages active at that moment are kept, severity INFORMATION and lifts are left out, and a feed older than 60 min counts as down. The line_reports API named below also works but mixes lift outages with traffic (277 of the 279 messages on RER A), so it was not used.
 - **Decision:** `marketplace/general-message?LineRef=STIF:Line::<id>:`. If it fails live, switch to the PRIM "Traffic Info Messages" (line_reports) API.
 
 ## D-012 · Web companion on the same backend
@@ -134,7 +135,7 @@ Never delete an entry; mark it superseded and link the replacement.
 |---|---|---|---|---|---|
 | PRIM next departures | apikey header (community code; confirm) | | 1000/day for new accounts (third-party claim; confirm) | partial | |
 | IDFM arrets-lignes / arrets / zones-d-arrets | open, Opendatasoft API | | | n/a | 2026-11-05 (fields verified) |
-| IDFM traffic messages (general-message) | PRIM key | IDFM PRIM | shared 900/day budget (ours) | live | 2026-11-05 (live answers) |
+| IDFM traffic messages (disruptions_bulk v2) | PRIM key | IDFM PRIM | 1,000/day; shared 900/day budget (ours) | live | 2026-12-23 (live answers) |
 | Vélib (Paris open data) | open, no key | Ville de Paris open data | daily budget 2000 (ours) | live station reports | 2026-11-07 (fields verified) |
 
 ## Processor data handling (fill in Phase 0)

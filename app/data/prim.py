@@ -1,4 +1,5 @@
-"""IDFM PRIM client: next departures (SIRI Lite stop-monitoring) and traffic messages.
+"""IDFM PRIM client: next departures (SIRI Lite stop-monitoring) and disruptions (one JSON
+feed for the whole network; the SIRI general-message address returned 404 on 2026-12-22).
 
 Response paths follow the PRIM SIRI Lite format:
   Siri.ServiceDelivery.StopMonitoringDelivery[0].MonitoredStopVisit[].MonitoredVehicleJourney
@@ -7,15 +8,19 @@ PRIM doc: times are UTC except ResponseTimestamp. Multi-line stops must be filte
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 BASE = "https://prim.iledefrance-mobilites.fr/marketplace"
+PARIS = ZoneInfo("Europe/Paris")
 
 
 class FeedError(Exception):
@@ -102,19 +107,69 @@ def parse_stop_monitoring(
     return out
 
 
-def parse_general_message(payload: dict[str, Any]) -> list[str]:
+_TAG = re.compile(r"<[^>]+>")
+MAX_MESSAGE = 350  # characters; answers are read aloud
+MAX_FEED_AGE = timedelta(minutes=60)
+
+
+def _plain(text: object) -> str:
+    """HTML message to one line of text ("Antony <> Le Guichet" in titles is not a tag)."""
+    raw = str(text or "").replace("<>", " - ").replace("<->", " - ")
+    out = " ".join(html.unescape(_TAG.sub(" ", raw)).split())
+    return re.sub(r"\s+([.,])", r"\1", out)
+
+
+def _shorten(text: str) -> str:
+    if len(text) <= MAX_MESSAGE:
+        return text
+    cut = text.rfind(". ", 0, MAX_MESSAGE)
+    return text[: cut + 1] if cut > 100 else text[:MAX_MESSAGE].rstrip() + "…"
+
+
+def _active_since(disruption: dict[str, Any], now: datetime) -> str | None:
+    """Start of the period that contains now, None if not active. Periods are written in
+    Paris local time ("20261223T211750"), so they sort and compare as text."""
+    stamp = now.astimezone(PARIS).strftime("%Y%m%dT%H%M%S")
+    for p in disruption.get("applicationPeriods") or []:
+        if str(p.get("begin", "")) <= stamp <= str(p.get("end", "")):
+            return str(p["begin"])
+    return None
+
+
+def parse_disruptions(payload: dict[str, Any], line_id: str, now: datetime) -> list[str]:
+    """What disturbs this line now, most serious first. Left out: planned works that have not
+    started, plain information, and lifts (they do not stop the trains)."""
     try:
-        deliveries = payload["Siri"]["ServiceDelivery"]["GeneralMessageDelivery"]
-    except (KeyError, TypeError) as exc:
-        raise FeedError("unexpected general-message structure") from exc
+        by_id = {d["id"]: d for d in payload["disruptions"]}
+        lines = payload["lines"]
+        updated = datetime.fromisoformat(payload["lastUpdatedDate"])
+        age = now - updated
+    except (KeyError, TypeError, ValueError) as exc:
+        raise FeedError("unexpected disruptions structure") from exc
+    if age > MAX_FEED_AGE:
+        raise FeedError("disruptions feed is out of date")
+    line = next((x for x in lines if x.get("id") == f"line:IDFM:{line_id}"), None)
+    if line is None:
+        return []  # the feed lists only lines that have a message
+    ids: dict[str, bool] = {}  # disruption id -> the whole line is concerned, not only a stop
+    for obj in line.get("impactedObjects") or []:
+        for i in obj.get("disruptionIds") or []:
+            ids[i] = ids.get(i, False) or obj.get("type") == "line"
+    found: list[tuple[bool, bool, bool, str, str]] = []
+    for i, whole_line in ids.items():
+        d = by_id.get(i)
+        if d is None or d.get("severity") == "INFORMATION":
+            continue
+        since = _active_since(d, now)
+        title, body = _plain(d.get("title")), _plain(d.get("message"))
+        if since is None or "Ascenseur" in (d.get("tags") or []) or "ascenseur" in title.lower():
+            continue
+        text = _shorten(f"{title.rstrip('.')}. {body}".strip(". ") + "." if body else title)
+        blocked, incident = d.get("severity") == "BLOQUANTE", d.get("cause") == "PERTURBATION"
+        found.append((whole_line, blocked, incident, since, text))
     messages: list[str] = []
-    for delivery in deliveries or []:
-        for msg in delivery.get("InfoMessage") or []:
-            content = msg.get("Content") or {}
-            for m in content.get("Message") or []:
-                text = " ".join(_value(m.get("MessageText")).split())
-                if text:
-                    _add_unique(messages, text)
+    for *_, text in sorted(found, reverse=True):
+        _add_unique(messages, text)
     return messages
 
 
@@ -193,8 +248,6 @@ class PrimClient:
         return DeparturesResult(deps, fetched_at)
 
     def traffic(self, line_id: str) -> TrafficResult:
-        # Disruption messages change slowly: cache 5 min to protect the daily quota
-        fetched_at, payload = self._get(
-            "general-message", {"LineRef": f"STIF:Line::{line_id}:"}, ttl=300
-        )
-        return TrafficResult(parse_general_message(payload), fetched_at)
+        # One request holds every line; cached 5 min to protect the daily quota
+        fetched_at, payload = self._get("disruptions_bulk/disruptions/v2", {}, ttl=300)
+        return TrafficResult(parse_disruptions(payload, line_id, datetime.now(UTC)), fetched_at)
