@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-24T01:40:53+00:00",
+ "generated_at": "2026-12-24T02:21:00+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 1091.6,
-  "gaps": 2,
+  "gaps": 3,
   "stale_snapshots": 0
  },
  "thresholds": {
@@ -271,7 +271,7 @@
    "point_id": "FR*V75*EPX09*06*1",
    "station": "13 Rue du conservatoire 75009 Paris",
    "since": "2026-12-23T19:41:13+00:00",
-   "covered_hours": 24.0,
+   "covered_hours": 23.3,
    "lower_bound": false,
    "detail": "6 status changes within one hour from Wed 23 Dec 19:41 UTC"
   },
@@ -514,7 +514,7 @@
    "point_id": "FR*V75*EPX16*01*3",
    "station": "16 Rue Molitor 75016 Paris",
    "since": "2026-12-23T20:51:03+00:00",
-   "covered_hours": 24.0,
+   "covered_hours": 23.3,
    "lower_bound": false,
    "detail": "6 status changes within one hour from Wed 23 Dec 20:51 UTC"
   },
@@ -658,7 +658,7 @@
    "point_id": "FR*V75*EPX20*10*1",
    "station": "2 Rue des Couronnes 75020 Paris",
    "since": "2026-12-23T12:51:00+00:00",
-   "covered_hours": 24.0,
+   "covered_hours": 23.3,
    "lower_bound": false,
    "detail": "6 status changes within one hour from Wed 23 Dec 12:51 UTC"
   },
