@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T17:31:19+00:00",
+ "generated_at": "2026-12-28T18:01:29+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 1202.7,
-  "gaps": 3,
+  "gaps": 4,
   "stale_snapshots": 0
  },
  "thresholds": {
@@ -136,7 +136,7 @@
    "point_id": "FR*V75*EPX02*02*3",
    "station": "7 Rue d'Alexandrie 75002 Paris",
    "since": "2026-12-28T06:31:18+00:00",
-   "covered_hours": 24.0,
+   "covered_hours": 23.5,
    "lower_bound": false,
    "detail": "6 status changes within one hour from Mon 28 Dec 06:31 UTC"
   },
@@ -360,10 +360,10 @@
    "rule": "R3",
    "point_id": "FR*V75*EPX11*06*3",
    "station": "63 Boulevard Richard Lenoir 75011 Paris",
-   "since": "2026-12-27T17:50:56+00:00",
-   "covered_hours": 24.0,
+   "since": "2026-12-27T18:10:52+00:00",
+   "covered_hours": 23.5,
    "lower_bound": false,
-   "detail": "7 status changes within one hour from Sun 27 Dec 17:50 UTC"
+   "detail": "6 status changes within one hour from Sun 27 Dec 18:10 UTC"
   },
   {
    "rule": "R4",
@@ -685,7 +685,7 @@
    "point_id": "FR*V75*EPX19*11*3",
    "station": "82 Rue de Crimée 75019 Paris",
    "since": "2026-12-28T01:20:54+00:00",
-   "covered_hours": 24.0,
+   "covered_hours": 23.5,
    "lower_bound": false,
    "detail": "6 status changes within one hour from Mon 28 Dec 01:20 UTC"
   },
