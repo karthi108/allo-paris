@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T09:59:55+00:00",
+ "generated_at": "2026-12-29T10:01:21+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
   "covered_hours": 1218.7,
@@ -46,36 +46,36 @@
    "point_id": "FR*V75*E9016*07*1",
    "station": "12 Boulevard Emile Augier 75016 Paris",
    "since": "2026-12-26T08:21:06+00:00",
-   "covered_hours": 73.1,
+   "covered_hours": 73.2,
    "lower_bound": false,
-   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.1 h observed"
+   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.2 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*E9016*07*2",
    "station": "12 Boulevard Emile Augier 75016 Paris",
    "since": "2026-12-26T08:21:06+00:00",
-   "covered_hours": 73.1,
+   "covered_hours": 73.2,
    "lower_bound": false,
-   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.1 h observed"
+   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.2 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*E9016*07*3",
    "station": "12 Boulevard Emile Augier 75016 Paris",
    "since": "2026-12-26T08:21:06+00:00",
-   "covered_hours": 73.1,
+   "covered_hours": 73.2,
    "lower_bound": false,
-   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.1 h observed"
+   "detail": "unknown since Sat 26 Dec 08:21 UTC, 73.2 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*E9019*05*1",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 864.6,
+   "covered_hours": 864.7,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.6 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.7 h observed"
   },
   {
    "rule": "R4",
@@ -91,9 +91,9 @@
    "point_id": "FR*V75*E9019*05*2",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 864.6,
+   "covered_hours": 864.7,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.6 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.7 h observed"
   },
   {
    "rule": "R4",
@@ -109,9 +109,9 @@
    "point_id": "FR*V75*E9019*05*3",
    "station": "14 Rue de Crimée 75019 Paris",
    "since": "2026-11-23T08:10:43+00:00",
-   "covered_hours": 864.6,
+   "covered_hours": 864.7,
    "lower_bound": false,
-   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.6 h observed"
+   "detail": "unknown since Mon 23 Nov 08:10 UTC, 864.7 h observed"
   },
   {
    "rule": "R4",
@@ -334,9 +334,9 @@
    "point_id": "FR*V75*EPX09*11*3",
    "station": "12 Rue Milton 75009 Paris",
    "since": "2026-12-21T13:10:56+00:00",
-   "covered_hours": 187.6,
+   "covered_hours": 187.7,
    "lower_bound": false,
-   "detail": "maintenance since Mon 21 Dec 13:10 UTC, 187.6 h observed"
+   "detail": "maintenance since Mon 21 Dec 13:10 UTC, 187.7 h observed"
   },
   {
    "rule": "R4",
@@ -442,9 +442,9 @@
    "point_id": "FR*V75*EPX14*14*5",
    "station": "8 Avenue de la Porte de Montrouge 75014 Paris",
    "since": "2026-12-26T16:50:54+00:00",
-   "covered_hours": 64.6,
+   "covered_hours": 64.7,
    "lower_bound": false,
-   "detail": "maintenance since Sat 26 Dec 16:50 UTC, 64.6 h observed"
+   "detail": "maintenance since Sat 26 Dec 16:50 UTC, 64.7 h observed"
   },
   {
    "rule": "R2",
@@ -568,9 +568,9 @@
    "point_id": "FR*V75*EPX16*21*3",
    "station": "55 Rue d'Auteuil 75016 Paris",
    "since": "2026-12-10T17:10:43+00:00",
-   "covered_hours": 447.6,
+   "covered_hours": 447.7,
    "lower_bound": false,
-   "detail": "maintenance since Thu 10 Dec 17:10 UTC, 447.6 h observed"
+   "detail": "maintenance since Thu 10 Dec 17:10 UTC, 447.7 h observed"
   },
   {
    "rule": "R4",
