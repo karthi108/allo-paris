@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,12 @@ from app.data.prim import Departure, DeparturesResult, FeedError, TrafficResult
 from app.data.stops import StopIndex, build_index_records
 
 FIX = Path(__file__).parent / "fixtures"
+
+# data/stops.json is built locally and not in git: tests that import the app use the committed
+# snapshot instead, so they behave the same here and in CI.
+os.environ["ALLO_STOPS_PATH"] = str(
+    Path(__file__).parents[1] / "eval" / "data" / "stops_snapshot.json"
+)
 
 
 def load_index() -> StopIndex:
