@@ -18,7 +18,7 @@ A hybrid AI assistant for getting around Paris: deterministic rules for the comm
 | Retrieval recall@1, frozen test set (41) | **0.97** with reranker vs 0.52 keyword search; off-topic declined 8/8 |
 | Intent classification, frozen test set (120) | LLM 98.3% · ML classifier 89.2% · rules 81.7% |
 | Cost per AI question | ≈ $0.0012 (gpt-4.1-mini), $1/day hard cap |
-| Engineering | 251 tests, ruff + mypy strict + gitleaks in CI, nightly AI eval in CI with a cost cap |
+| Engineering | 313 tests, ruff + mypy strict + gitleaks in CI, nightly AI eval in CI with a cost cap |
 
 Bad results are kept too: the reasons for every failure are in [eval/CHANGES.md](eval/CHANGES.md).
 
@@ -108,7 +108,7 @@ Honest reading: the declared hybrid lost to ML alone, because the rules almost n
 | Intent / line / station accuracy | **61/61 (100%)** | `python eval/run_eval.py`, synthetic FR/EN questions on the full IDFM station list |
 | Invented numbers in answers | **0** | same eval checks every number against data source, templates and names |
 | Answer latency p50 / p95 | **76 ms / 311 ms** | `python scripts/measure.py`: 20 live questions, cache off, 2026-11-07 |
-| Tests | **251 passing** | `pytest`, in CI with ruff, mypy strict and gitleaks |
+| Tests | **313 passing** | `pytest`, in CI with ruff, mypy strict and gitleaks |
 
 The eval questions are synthetic (written by the author and the assistant), not real user traffic.
 
@@ -128,7 +128,7 @@ cron-job.org (every 10 min) ─► GitHub Actions ─► Belib' export (1 reques
 
 ## Run locally (Windows, PowerShell)
 ```powershell
-cd "K:\AI\Allo Paris"
+cd "K:\AI Claude & Codex\Projects\Allo Paris"
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
