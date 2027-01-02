@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-02T03:31:03+00:00",
+ "generated_at": "2027-01-02T03:32:57+00:00",
  "coverage": {
   "first": "2026-11-08T10:02:45+00:00",
-  "covered_hours": 1308.2,
+  "covered_hours": 1308.3,
   "gaps": 4,
   "stale_snapshots": 0
  },
@@ -163,9 +163,9 @@
    "point_id": "FR*V75*EPX04*07*3",
    "station": "36 Rue du Temple 75004 Paris",
    "since": "2026-12-03T12:01:06+00:00",
-   "covered_hours": 710.3,
+   "covered_hours": 710.4,
    "lower_bound": false,
-   "detail": "maintenance since Thu 03 Dec 12:01 UTC, 710.3 h observed"
+   "detail": "maintenance since Thu 03 Dec 12:01 UTC, 710.4 h observed"
   },
   {
    "rule": "R4",
@@ -226,9 +226,9 @@
    "point_id": "FR*V75*EPX06*04*1",
    "station": "3 Rue de Bérite 75006 Paris",
    "since": "2026-11-26T13:30:49+00:00",
-   "covered_hours": 876.8,
+   "covered_hours": 876.9,
    "lower_bound": false,
-   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.8 h observed"
+   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.9 h observed"
   },
   {
    "rule": "R4",
@@ -244,9 +244,9 @@
    "point_id": "FR*V75*EPX06*04*2",
    "station": "3 Rue de Bérite 75006 Paris",
    "since": "2026-11-26T13:30:49+00:00",
-   "covered_hours": 876.8,
+   "covered_hours": 876.9,
    "lower_bound": false,
-   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.8 h observed"
+   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.9 h observed"
   },
   {
    "rule": "R4",
@@ -262,9 +262,9 @@
    "point_id": "FR*V75*EPX06*04*3",
    "station": "3 Rue de Bérite 75006 Paris",
    "since": "2026-11-26T13:30:49+00:00",
-   "covered_hours": 876.8,
+   "covered_hours": 876.9,
    "lower_bound": false,
-   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.8 h observed"
+   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.9 h observed"
   },
   {
    "rule": "R4",
@@ -280,9 +280,9 @@
    "point_id": "FR*V75*EPX06*04*4",
    "station": "3 Rue de Bérite 75006 Paris",
    "since": "2026-11-26T13:30:49+00:00",
-   "covered_hours": 876.8,
+   "covered_hours": 876.9,
    "lower_bound": false,
-   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.8 h observed"
+   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.9 h observed"
   },
   {
    "rule": "R4",
@@ -298,9 +298,9 @@
    "point_id": "FR*V75*EPX06*04*5",
    "station": "3 Rue de Bérite 75006 Paris",
    "since": "2026-11-26T13:30:49+00:00",
-   "covered_hours": 876.8,
+   "covered_hours": 876.9,
    "lower_bound": false,
-   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.8 h observed"
+   "detail": "unknown since Thu 26 Nov 13:30 UTC, 876.9 h observed"
   },
   {
    "rule": "R4",
@@ -316,9 +316,9 @@
    "point_id": "FR*V75*EPX06*07*1",
    "station": "38 Rue du Four 75006 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -352,9 +352,9 @@
    "point_id": "FR*V75*EPX08*01*3",
    "station": "62 Rue Pierre Charron 75008 Paris",
    "since": "2026-12-31T00:40:53+00:00",
-   "covered_hours": 50.8,
+   "covered_hours": 50.9,
    "lower_bound": false,
-   "detail": "maintenance since Thu 31 Dec 00:40 UTC, 50.8 h observed"
+   "detail": "maintenance since Thu 31 Dec 00:40 UTC, 50.9 h observed"
   },
   {
    "rule": "R1",
@@ -433,9 +433,9 @@
    "point_id": "FR*V75*EPX08*11*3",
    "station": "37 Rue la Boétie 75008 Paris",
    "since": "2026-12-31T00:10:54+00:00",
-   "covered_hours": 51.3,
+   "covered_hours": 51.4,
    "lower_bound": false,
-   "detail": "maintenance since Thu 31 Dec 00:10 UTC, 51.3 h observed"
+   "detail": "maintenance since Thu 31 Dec 00:10 UTC, 51.4 h observed"
   },
   {
    "rule": "R1",
@@ -469,9 +469,9 @@
    "point_id": "FR*V75*EPX08*12*1",
    "station": "10 Rue de Berri 75008 Paris",
    "since": "2026-12-30T22:11:02+00:00",
-   "covered_hours": 53.3,
+   "covered_hours": 53.4,
    "lower_bound": false,
-   "detail": "maintenance since Wed 30 Dec 22:11 UTC, 53.3 h observed"
+   "detail": "maintenance since Wed 30 Dec 22:11 UTC, 53.4 h observed"
   },
   {
    "rule": "R1",
@@ -622,18 +622,18 @@
    "point_id": "FR*V75*EPX08*17*6",
    "station": "2 Avenue Matignon 75008 Paris",
    "since": "2026-12-31T01:11:10+00:00",
-   "covered_hours": 50.3,
+   "covered_hours": 50.4,
    "lower_bound": false,
-   "detail": "maintenance since Thu 31 Dec 01:11 UTC, 50.3 h observed"
+   "detail": "maintenance since Thu 31 Dec 01:11 UTC, 50.4 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*EPX09*04*5",
    "station": "35 Rue Victor Massé 75009 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -721,9 +721,9 @@
    "point_id": "FR*V75*EPX11*14*6",
    "station": "5 Avenue de la République 75011 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -739,9 +739,9 @@
    "point_id": "FR*V75*EPX12*07*4",
    "station": "20 Boulevard de la Bastille 75012 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -757,9 +757,9 @@
    "point_id": "FR*V75*EPX12*07*5",
    "station": "20 Boulevard de la Bastille 75012 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -775,9 +775,9 @@
    "point_id": "FR*V75*EPX12*11*4",
    "station": "3 Rue Henard 75012 Paris",
    "since": "2026-12-22T12:31:09+00:00",
-   "covered_hours": 253.8,
+   "covered_hours": 253.9,
    "lower_bound": false,
-   "detail": "maintenance since Tue 22 Dec 12:31 UTC, 253.8 h observed"
+   "detail": "maintenance since Tue 22 Dec 12:31 UTC, 253.9 h observed"
   },
   {
    "rule": "R1",
@@ -811,9 +811,9 @@
    "point_id": "FR*V75*EPX13*25*2",
    "station": "",
    "since": "2026-12-22T10:31:01+00:00",
-   "covered_hours": 255.8,
+   "covered_hours": 255.9,
    "lower_bound": false,
-   "detail": "maintenance since Tue 22 Dec 10:31 UTC, 255.8 h observed"
+   "detail": "maintenance since Tue 22 Dec 10:31 UTC, 255.9 h observed"
   },
   {
    "rule": "R4",
@@ -892,9 +892,9 @@
    "point_id": "FR*V75*EPX15*28*6",
    "station": "108 Rue Balard 75015 Paris",
    "since": "2026-11-20T03:30:44+00:00",
-   "covered_hours": 1030.8,
+   "covered_hours": 1030.9,
    "lower_bound": false,
-   "detail": "available with no session for 1030.8 h observed, while 5 other point(s) at this address were used"
+   "detail": "available with no session for 1030.9 h observed, while 5 other point(s) at this address were used"
   },
   {
    "rule": "R4",
@@ -1000,9 +1000,9 @@
    "point_id": "FR*V75*EPX16*13*5",
    "station": "115 Avenue de Malakoff 75016 Paris",
    "since": "2026-12-30T22:11:02+00:00",
-   "covered_hours": 53.3,
+   "covered_hours": 53.4,
    "lower_bound": false,
-   "detail": "maintenance since Wed 30 Dec 22:11 UTC, 53.3 h observed"
+   "detail": "maintenance since Wed 30 Dec 22:11 UTC, 53.4 h observed"
   },
   {
    "rule": "R1",
@@ -1027,18 +1027,18 @@
    "point_id": "FR*V75*EPX16*19*2",
    "station": "1 Avenue Marceau 75016 Paris",
    "since": "2026-12-31T00:40:53+00:00",
-   "covered_hours": 50.8,
+   "covered_hours": 50.9,
    "lower_bound": false,
-   "detail": "maintenance since Thu 31 Dec 00:40 UTC, 50.8 h observed"
+   "detail": "maintenance since Thu 31 Dec 00:40 UTC, 50.9 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*EPX16*19*4",
    "station": "1 Avenue Marceau 75016 Paris",
    "since": "2026-12-30T21:10:58+00:00",
-   "covered_hours": 54.3,
+   "covered_hours": 54.4,
    "lower_bound": false,
-   "detail": "maintenance since Wed 30 Dec 21:10 UTC, 54.3 h observed"
+   "detail": "maintenance since Wed 30 Dec 21:10 UTC, 54.4 h observed"
   },
   {
    "rule": "R1",
@@ -1054,9 +1054,9 @@
    "point_id": "FR*V75*EPX16*20*2",
    "station": "70 Avenue Henri Martin 75016 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -1090,9 +1090,9 @@
    "point_id": "FR*V75*EPX16*26*3",
    "station": "33 Rue du Ranelagh 75016 Paris",
    "since": "2026-12-03T16:01:02+00:00",
-   "covered_hours": 706.3,
+   "covered_hours": 706.4,
    "lower_bound": false,
-   "detail": "available with no session for 706.3 h observed, while 5 other point(s) at this address were used"
+   "detail": "available with no session for 706.4 h observed, while 5 other point(s) at this address were used"
   },
   {
    "rule": "R4",
@@ -1144,9 +1144,9 @@
    "point_id": "FR*V75*EPX16*34*5",
    "station": "39 Avenue Paul Doumer 75016 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "maintenance since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -1162,9 +1162,9 @@
    "point_id": "FR*V75*EPX16*36*2",
    "station": "",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -1243,27 +1243,27 @@
    "point_id": "FR*V75*EPX19*04*1",
    "station": "60 Boulevard Sérurier 75019 Paris",
    "since": "2026-12-31T09:10:55+00:00",
-   "covered_hours": 42.3,
+   "covered_hours": 42.4,
    "lower_bound": false,
-   "detail": "unknown since Thu 31 Dec 09:10 UTC, 42.3 h observed"
+   "detail": "unknown since Thu 31 Dec 09:10 UTC, 42.4 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*EPX19*04*2",
    "station": "60 Boulevard Sérurier 75019 Paris",
    "since": "2026-12-31T09:10:55+00:00",
-   "covered_hours": 42.3,
+   "covered_hours": 42.4,
    "lower_bound": false,
-   "detail": "unknown since Thu 31 Dec 09:10 UTC, 42.3 h observed"
+   "detail": "unknown since Thu 31 Dec 09:10 UTC, 42.4 h observed"
   },
   {
    "rule": "R1",
    "point_id": "FR*V75*EPX19*04*4",
    "station": "60 Boulevard Sérurier 75019 Paris",
    "since": "2026-11-08T10:02:45+00:00",
-   "covered_hours": 1308.2,
+   "covered_hours": 1308.3,
    "lower_bound": true,
-   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.2 h observed"
+   "detail": "unknown since Sun 08 Nov 10:02 UTC or earlier, 1308.3 h observed"
   },
   {
    "rule": "R4",
@@ -1297,9 +1297,9 @@
    "point_id": "FR*V75*EPX20*13*2",
    "station": "5 Rue Frédéric Loliée 75020 Paris",
    "since": "2026-12-18T14:31:05+00:00",
-   "covered_hours": 347.8,
+   "covered_hours": 347.9,
    "lower_bound": false,
-   "detail": "maintenance since Fri 18 Dec 14:31 UTC, 347.8 h observed"
+   "detail": "maintenance since Fri 18 Dec 14:31 UTC, 347.9 h observed"
   },
   {
    "rule": "R4",
